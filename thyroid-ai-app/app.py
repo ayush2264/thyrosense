@@ -339,7 +339,7 @@ class ThyroidHandler(BaseHTTPRequestHandler):
 
 if __name__ == "__main__":
     port = int(os.environ.get("PORT", 5000))
-    server = ThreadingHTTPServer(("127.0.0.1", port), ThyroidHandler)
+    server = ThreadingHTTPServer(("0.0.0.0", port), ThyroidHandler)
     print(f"\nThyroSense is running at http://127.0.0.1:{port}\nPress Ctrl+C to stop.\n")
     try:
         server.serve_forever()
