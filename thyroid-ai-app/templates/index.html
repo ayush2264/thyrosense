@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ThyroSense · ML Decision Support</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <a class="brand" href="#overview"><span class="brand-mark">✳</span><span>thyro<span class="brand-light">sense</span><small>INTELLIGENCE PLATFORM</small></span></a>
+    <div class="side-label">WORKSPACE</div>
+    <a class="nav-link active" href="#overview"><span>◫</span> Overview</a>
+    <a class="nav-link" href="#training"><span>⌁</span> Model laboratory</a>
+    <a class="nav-link" href="#prediction"><span>⌖</span> Patient assessment</a>
+    <a class="nav-link" href="#performance"><span>▥</span> Model performance</a>
+    <div class="sidebar-bottom"><div class="secure-icon">♧</div><b>Private by design</b><p>Runs locally on your machine. Patient inputs are not sent to a cloud service.</p><span class="version">ACADEMIC PROJECT · v1.0</span></div>
+  </aside>
+  <main class="main-content">
+    <header class="topbar"><div class="breadcrumb">Workspace <span>/</span> <b>Overview</b></div><div class="top-right"><span class="local-dot"></span> LOCAL ENVIRONMENT <span class="avatar">TS</span></div></header>
+    <section class="hero" id="overview">
+      <div><div class="eyebrow"><span class="eyebrow-line"></span> CLINICAL ML WORKBENCH</div><h1>Thyroid intelligence,<br><em>made actionable.</em></h1><p class="hero-copy">An experimental machine learning framework for thyroid disease classification and thyroid cancer risk research, powered by filter-based feature selection.</p>
+      <div class="hero-actions"><a class="primary-btn" href="#prediction">Start an assessment <span>↗</span></a><a class="text-btn" href="#training">Explore model lab <span>↓</span></a></div></div>
+      <div class="hero-art"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orb-core"><span>TS</span><small>AI / ML</small></div><div class="float-chip chip-a">✳ &nbsp; Feature selection</div><div class="float-chip chip-b">⌁ &nbsp; Predictive models</div><div class="float-chip chip-c">◈ &nbsp; Clinical data</div></div>
+    </section>
+    <section class="stat-grid">
+      <div class="stat-card"><div class="stat-top"><span>TRAINING RECORDS</span><span class="stat-icon">▤</span></div><strong id="stat-rows">—</strong><small id="stat-source">No model trained yet</small></div>
+      <div class="stat-card"><div class="stat-top"><span>ACTIVE MODEL</span><span class="stat-icon">⌘</span></div><strong class="stat-model" id="stat-model">—</strong><small>Selected by weighted F1-score</small></div>
+      <div class="stat-card"><div class="stat-top"><span>MODEL CANDIDATES</span><span class="stat-icon">⟡</span></div><strong>04</strong><small>SVM · RF · KNN · Logistic regression</small></div>
+      <div class="stat-card"><div class="stat-top"><span>FEATURE FILTERS</span><span class="stat-icon">⌗</span></div><strong>03</strong><small>Correlation · Chi-square · Information gain</small></div>
+    </section>
+    <section class="section-block" id="training">
+      <div class="section-heading"><div><div class="eyebrow">01 / MODEL DEVELOPMENT</div><h2>Model laboratory</h2><p>Train, compare and select a model using a demo dataset or your own labelled clinical CSV.</p></div><span class="section-tag"><span class="local-dot"></span> ON-DEVICE TRAINING</span></div>
+      <div class="lab-grid">
+        <div class="panel train-panel"><div class="panel-title"><div class="panel-symbol">⌁</div><div><h3>Configure training</h3><p>Prepare your dataset and feature filter.</p></div></div>
+          <form id="train-form">
+            <label class="field-label">DATA SOURCE</label>
+            <div class="source-options"><label class="source-option selected" id="demo-option"><input type="radio" name="source" value="demo" checked><span class="source-radio"></span><span><b>Demo dataset</b><small>1,200 synthetic rows</small></span><span class="recommended">QUICK START</span></label><label class="source-option" id="upload-option"><input type="radio" name="source" value="upload"><span class="source-radio"></span><span><b>Upload CSV</b><small>Use your own labelled data</small></span></label></div>
+            <div class="upload-area" id="upload-area"><input type="file" id="csv-file" name="file" accept=".csv,text/csv"><div class="upload-icon">⇧</div><b>Drop your CSV here or browse</b><small>CSV format · max 16 MB</small><span id="file-name"></span></div>
+            <div class="form-row"><div class="field"><label class="field-label" for="target">TARGET COLUMN</label><input id="target" name="target" value="Diagnosis" placeholder="e.g. Diagnosis"></div><div class="field"><label class="field-label" for="selector">FEATURE SELECTION</label><select id="selector" name="selector"><option value="mutual_info">Information gain</option><option value="chi2">Chi-square</option><option value="correlation">Correlation / F-score</option></select></div></div>
+            <div class="hint-box"><span>ⓘ</span><p><b>Training pipeline</b> Missing-value imputation → categorical encoding & scaling → filter selection → 4 classifiers → grid search cross-validation.</p></div>
+            <button class="primary-btn full-btn" id="train-btn" type="submit">Train & compare models <span>↗</span></button>
+            <div class="progress-wrap" id="train-progress"><div class="progress-bar"><span></span></div><small>Training four classifiers and evaluating holdout data…</small></div>
+            <div class="error-message" id="train-error"></div>
+          </form>
+          <a class="download-link" href="/api/demo-csv">↓ Download synthetic demo CSV</a>
+        </div>
+        <div class="panel pipeline-panel"><div class="panel-title"><div class="panel-symbol pale">◎</div><div><h3>Analysis pipeline</h3><p>From raw data to model evaluation.</p></div></div>
+          <div class="pipeline-list"><div class="pipeline-step"><span class="step-num">01</span><div><b>Data preprocessing</b><small>Imputation · encoding · normalization</small></div><span class="step-check">✓</span></div><div class="pipeline-step"><span class="step-num">02</span><div><b>Filter-based selection</b><small>Rank features and reduce dimensions</small></div><span class="step-check">✓</span></div><div class="pipeline-step"><span class="step-num">03</span><div><b>Classifier optimization</b><small>Grid search with cross-validation</small></div><span class="step-check">✓</span></div><div class="pipeline-step"><span class="step-num">04</span><div><b>Comparative evaluation</b><small>Accuracy · precision · recall · F1 · AUC</small></div><span class="step-check">✓</span></div></div>
+          <div class="feature-note"><div class="feature-note-icon">✳</div><div><b>Why filter-based selection?</b><p>Identify informative attributes before model fitting to reduce redundant inputs and computational overhead.</p></div></div>
+        </div>
+      </div>
+    </section>
+    <section class="section-block" id="performance">
+      <div class="section-heading"><div><div class="eyebrow">02 / MODEL EVALUATION</div><h2>Performance overview</h2><p>Holdout-set results for each trained classifier. Values update after training.</p></div><span class="section-tag muted-tag" id="evaluation-status">AWAITING TRAINING</span></div>
+      <div class="panel table-panel"><div class="table-top"><div><h3>Classifier comparison</h3><p>Sorted by weighted F1-score · test split</p></div><span class="best-pill" id="best-label">BEST MODEL —</span></div><div class="table-scroll"><table><thead><tr><th>MODEL</th><th>ACCURACY</th><th>PRECISION</th><th>RECALL</th><th>F1-SCORE</th><th>ROC-AUC</th></tr></thead><tbody id="metrics-body"><tr><td colspan="6" class="empty-cell">Train a model to see evaluation metrics.</td></tr></tbody></table></div><div class="table-foot"><span>ⓘ Metrics are calculated from a held-out test set.</span><span id="test-count">—</span></div></div>
+      <div class="bottom-grid"><div class="panel selected-panel"><div class="panel-title"><div class="panel-symbol">✳</div><div><h3>Selected feature set</h3><p>Features retained by the best-performing model.</p></div></div><div class="feature-chips" id="feature-chips"><span class="empty-note">Train a model to inspect selected features.</span></div></div><div class="panel insight-panel"><div class="panel-title"><div class="panel-symbol pale">◈</div><div><h3>Model insight</h3><p>Training summary.</p></div></div><div id="model-insight" class="insight-copy">Your model comparison and selected algorithm will appear here after training.</div></div></div>
+    </section>
+    <section class="section-block prediction-section" id="prediction">
+      <div class="section-heading"><div><div class="eyebrow">03 / REAL-TIME INFERENCE</div><h2>Patient assessment</h2><p>Enter clinical and demographic parameters to run the currently selected model.</p></div><span class="section-tag"><span class="local-dot"></span> LOCAL PREDICTION</span></div>
+      <div class="prediction-layout"><form class="panel patient-form" id="predict-form">
+        <div class="form-section"><div class="form-section-title"><span>01</span><div><b>Patient profile</b><small>Demographic and background information</small></div></div><div class="input-grid"><div class="field"><label>Age (years)</label><input name="Age" type="number" min="1" max="120" value="42" required></div><div class="field"><label>Gender</label><select name="Gender"><option>Female</option><option>Male</option><option>Other</option></select></div><div class="field"><label>Country</label><select name="Country"><option>India</option><option>USA</option><option>UK</option><option>Other</option></select></div><div class="field"><label>Ethnicity</label><select name="Ethnicity"><option>Asian</option><option>Caucasian</option><option>African</option><option>Hispanic</option><option>Other</option></select></div></div></div>
+        <div class="form-section"><div class="form-section-title"><span>02</span><div><b>Medical history</b><small>Risk and lifestyle indicators</small></div></div><div class="input-grid three-col"><div class="field"><label>Family history</label><select name="Family_History"><option>No</option><option>Yes</option></select></div><div class="field"><label>Radiation exposure</label><select name="Radiation_Exposure"><option>No</option><option>Yes</option></select></div><div class="field"><label>Iodine deficiency</label><select name="Iodine_Deficiency"><option>No</option><option>Yes</option></select></div><div class="field"><label>Smoking</label><select name="Smoking"><option>No</option><option>Yes</option></select></div><div class="field"><label>Obesity</label><select name="Obesity"><option>No</option><option>Yes</option></select></div><div class="field"><label>Diabetes</label><select name="Diabetes"><option>No</option><option>Yes</option></select></div></div></div>
+        <div class="form-section"><div class="form-section-title"><span>03</span><div><b>Thyroid parameters</b><small>Enter values from laboratory reports and imaging</small></div></div><div class="input-grid three-col"><div class="field"><label>TSH level <i>mIU/L</i></label><input name="TSH_Level" type="number" min="0" max="100" step="0.01" value="2.1" required></div><div class="field"><label>T3 level <i>ng/mL</i></label><input name="T3_Level" type="number" min="0" max="20" step="0.01" value="1.8" required></div><div class="field"><label>T4 level <i>µg/dL</i></label><input name="T4_Level" type="number" min="0" max="60" step="0.01" value="10.5" required></div><div class="field"><label>Nodule size <i>cm</i></label><input name="Nodule_Size" type="number" min="0" max="20" step="0.01" value="0.8" required></div><div class="field"><label>Microcalcifications</label><select name="Microcalcifications"><option>Absent</option><option>Present</option></select></div></div></div>
+        <div class="form-actions"><button class="primary-btn" type="submit" id="predict-btn">Generate prediction <span>↗</span></button><button class="reset-btn" type="reset">Reset fields</button></div><div class="error-message" id="predict-error"></div>
+      </form>
+      <div class="result-column"><div class="panel result-panel" id="result-panel"><div class="result-placeholder"><div class="result-graphic">✳</div><h3>Awaiting assessment</h3><p>Complete the patient form and run a prediction to view the model output.</p><span class="result-lock">⌑ &nbsp; MODEL OUTPUT</span></div></div><div class="panel rule-panel"><div class="rule-heading"><span>ⓘ</span><b>Thyroid function rule check</b></div><p>A separate illustrative rule checks TSH and T4 thresholds for patterns consistent with hypothyroidism or hyperthyroidism. It is not a diagnostic standard.</p></div></div></div>
+    </section>
+    <footer><span>THYROSENSE · MACHINE LEARNING RESEARCH PROTOTYPE</span><span>Educational use only · Not for clinical diagnosis</span></footer>
+  </main>
+</div>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body></html>
